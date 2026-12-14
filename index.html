@@ -1,116 +1,225 @@
 
 <!DOCTYPE html>
 <html lang="es">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>CHUPE BARBER</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #090909;
-      color: #f5f0e5;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      padding: 25px 20px;
-      text-align: center;
-      border-bottom: 1px solid #9b7836;
-    }
-    .logo {
-      color: #d6ad58;
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: 4px;
-    }
-    .subtitle {
-      color: #aaa;
-      font-size: 11px;
-      letter-spacing: 5px;
-      margin-top: 8px;
-    }
-    main {
-      max-width: 650px;
-      margin: 65px auto;
-      padding: 25px;
-      text-align: center;
-    }
-    .gold { color: #d6ad58; }
-    h1 {
-      font-size: clamp(35px, 8vw, 58px);
-      margin-bottom: 15px;
-    }
-    p {
-      color: #aaa;
-      line-height: 1.7;
-    }
-    .panel {
-      margin-top: 35px;
-      padding: 28px;
-      border: 1px solid #554323;
-      border-radius: 12px;
-      background: #111;
-    }
-    button {
-      width: 100%;
-      padding: 16px;
-      margin-top: 12px;
-      border: 1px solid #d6ad58;
-      border-radius: 6px;
-      background: #d6ad58;
-      color: #090909;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: transparent;
-      color: #d6ad58;
-    }
-    footer {
-      text-align: center;
-      color: #777;
-      padding: 30px;
-      font-size: 12px;
-    }
-  </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>CHUPE BARBER</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f0e5;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;border-bottom:1px solid #9b7836}
+.logo{color:#d6ad58;font-size:30px;font-weight:900;letter-spacing:4px}
+.subtitle{color:#aaa;font-size:11px;letter-spacing:5px;margin-top:8px}
+main{max-width:520px;margin:40px auto;padding:20px}
+h1,h2{text-align:center}
+.gold{color:#d6ad58}
+.panel{background:#141414;border:1px solid #554323;border-radius:12px;padding:24px;margin-top:20px}
+input{width:100%;padding:14px;margin:8px 0;background:#090909;border:1px solid #554323;border-radius:6px;color:white}
+button{width:100%;padding:15px;margin-top:12px;background:#d6ad58;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+.secondary{background:transparent;color:#d6ad58;border:1px solid #d6ad58}
+.hidden{display:none}
+.message{text-align:center;color:#d6ad58;line-height:1.6}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">CHUPE BARBER</div>
-    <div class="subtitle">BARBERÍA · ESTILO · PRECISIÓN</div>
-  </header>
+<header>
+<div class="logo">CHUPE BARBER</div>
+<div class="subtitle">BARBERÍA · ESTILO · PRECISIÓN</div>
+</header>
 
-  <main>
-    <div class="gold">BIENVENIDO A CHUPE BARBER</div>
-    <h1>Tu estilo.<br><span class="gold">Tu fidelidad.</span></h1>
-    <p>
-      Tus visitas cuentan. Accede a tu cuenta y consulta
-      tus cortes acumulados.
-    </p>
+<main>
+<section id="home">
+<p class="gold" style="text-align:center">BIENVENIDO A CHUPE BARBER</p>
+<h1>Tu estilo.<br><span class="gold">Tu fidelidad.</span></h1>
+<p class="message">Tus visitas cuentan. Accede a tu cuenta y consulta tus cortes.</p>
+<div class="panel">
+<h2>Club CHUPE BARBER</h2>
+<button onclick="show('register')">CREAR MI CUENTA</button>
+<button class="secondary" onclick="show('login')">YA TENGO CUENTA</button>
+</div>
+</section>
 
-    <section class="panel">
-      <h2>Club CHUPE BARBER</h2>
-      <p>Forma parte de nuestro programa de fidelidad.</p>
-      <button onclick="alert('Próximamente: registro de clientes')">
-        CREAR MI CUENTA
-      </button>
-      <button class="secondary" onclick="alert('Próximamente: acceso de clientes')">
-        YA TENGO CUENTA
-      </button>
-    </section>
-  </main>
+<section id="register" class="hidden">
+<div class="panel">
+<h2 class="gold">Crear cuenta</h2>
+<input id="regName" placeholder="Nombre completo">
+<input id="regPhone" placeholder="Número de teléfono" type="tel">
+<input id="regEmail" placeholder="Correo electrónico" type="email">
+<input id="regPass" placeholder="Contraseña" type="password">
+<button onclick="register()">REGISTRARME</button>
+<button class="secondary" onclick="show('home')">VOLVER</button>
+<p id="regMsg" class="message"></p>
+</div>
+</section>
 
-  <footer>© CHUPE BARBER · TODOS LOS DERECHOS RESERVADOS</footer>
+<section id="login" class="hidden">
+<div class="panel">
+<h2 class="gold">Iniciar sesión</h2>
+<input id="loginEmail" placeholder="Correo electrónico" type="email">
+<input id="loginPass" placeholder="Contraseña" type="password">
+<button onclick="login()">ENTRAR</button>
+<button class="secondary" onclick="show('home')">VOLVER</button>
+<p id="loginMsg" class="message"></p>
+</div>
+</section>
+
+<section id="account" class="hidden">
+<div class="panel">
+<h2 class="gold">Mi cuenta</h2>
+<p id="customerName" class="message"></p>
+<h1 id="cutCount" class="gold">0</h1>
+<p class="message">CORTES ACUMULADOS</p>
+<button onclick="requestVisit()">SOLICITAR REGISTRO DE VISITA</button>
+<p id="accountMsg" class="message"></p>
+<h3 class="gold">Mi historial</h3>
+<div id="history"></div>
+<button class="secondary" onclick="logout()">CERRAR SESIÓN</button>
+</div>
+</section>
+</main>
+<footer>© CHUPE BARBER</footer>
+
 <script>
 const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
 const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-</script></body>
+let customer = null;
+
+function show(id){
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+async function register(){
+  const name=document.getElementById("regName").value.trim();
+  const phone=document.getElementById("regPhone").value.trim();
+  const email=document.getElementById("regEmail").value.trim();
+  const password=document.getElementById("regPass").value;
+
+  if(!name||!phone||!email||!password){
+    regMsg.textContent="Completa todos los campos.";
+    return;
+  }
+
+  regMsg.textContent="Creando cuenta...";
+
+  const {data,error}=await db.auth.signUp({email,password});
+
+  if(error){
+    regMsg.textContent=error.message;
+    return;
+  }
+
+  if(!data.session){
+    regMsg.textContent="Revisa tu correo para confirmar la cuenta. Después inicia sesión.";
+    return;
+  }
+
+  const {error:profileError}=await db.from("customers").insert({
+    name,phone,user_id:data.user.id
+  });
+
+  if(profileError){
+    regMsg.textContent=profileError.message;
+    return;
+  }
+
+  await loadAccount();
+}
+
+async function login(){
+  loginMsg.textContent="Entrando...";
+  const {error}=await db.auth.signInWithPassword({
+    email:loginEmail.value.trim(),
+    password:loginPass.value
+  });
+
+  if(error){
+    loginMsg.textContent=error.message;
+    return;
+  }
+
+  await loadAccount();
+}
+
+async function loadAccount(){
+  const {data}=await db.auth.getUser();
+  if(!data.user)return;
+
+  const {data:profile,error}=await db.from("customers")
+    .select("*").eq("user_id",data.user.id).maybeSingle();
+
+  if(error||!profile){
+    await db.auth.signOut();
+    show("login");
+    loginMsg.textContent="No se encontró tu ficha. Contacta con la barbería.";
+    return;
+  }
+
+  customer=profile;
+  customerName.textContent="Bienvenido, "+profile.name;
+
+  const {data:cuts}=await db.from("haircuts")
+    .select("id,haircut_date")
+    .eq("customer_id",profile.id)
+    .order("haircut_date",{ascending:false});
+
+  cutCount.textContent=cuts?.length||0;
+  history.innerHTML="";
+
+  (cuts||[]).forEach(c=>{
+    const p=document.createElement("p");
+    p.className="message";
+    p.textContent=new Date(c.haircut_date).toLocaleDateString("es-ES");
+    history.appendChild(p);
+  });
+
+  const {data:pending}=await db.from("visit_requests")
+    .select("id")
+    .eq("customer_id",profile.id)
+    .eq("status","pending")
+    .maybeSingle();
+
+  accountMsg.textContent=pending
+    ?"Tienes una visita pendiente de confirmación."
+    :"";
+
+  show("account");
+}
+
+async function requestVisit(){
+  accountMsg.textContent="Enviando solicitud...";
+
+  const {error}=await db.from("visit_requests").insert({
+    customer_id:customer.id
+  });
+
+  if(error){
+    accountMsg.textContent=error.code==="23505"
+      ?"Ya tienes una solicitud pendiente."
+      :error.message;
+    return;
+  }
+
+  accountMsg.textContent="¡Solicitud enviada! Espera la confirmación de la barbería.";
+}
+
+async function logout(){
+  await db.auth.signOut();
+  customer=null;
+  show("home");
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_IN"&&session){
+    setTimeout(()=>loadAccount(),0);
+  }
+});
+</script>
+</body>
 </html>
