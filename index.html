@@ -105,11 +105,129 @@ function show(id){
   document.getElementById(id).classList.remove("hidden");
 }
 
+
+
+
 async function register(){
   const name=document.getElementById("regName").value.trim();
   const phone=document.getElementById("regPhone").value.trim();
   const email=document.getElementById("regEmail").value.trim();
   const password=document.getElementById("regPass").value;
+
+  const msg=document.getElementById("regMsg");
+
+  if(!name||!phone||!email||!password){
+    msg.textContent="Completa todos los campos.";
+    return;
+  }
+
+  if(password.length<8){
+    msg.textContent="La contraseña debe tener al menos 8 caracteres.";
+    return;
+  }
+
+  msg.textContent="Creando cuenta...";
+
+  const {data,error}=await db.auth.signUp({
+    email,
+    password,
+    options:{
+      data:{
+        name:name,
+        phone:phone
+      }
+    }
+  });
+
+  if(error){
+    msg.textContent=error.message;
+    return;
+  }
+
+  if(!data.session){
+    msg.textContent="Cuenta creada. Revisa tu correo para confirmar el registro y después inicia sesión.";
+    return;
+  }
+
+  await loadAccount();
+}
+
+  const msg=document.getElementById("regMsg");
+
+  if(!name||!phone||!email||!password){
+    msg.textContent="Completa todos los campos.";
+    return;
+  }
+
+  if(password.length<8){
+    msg.textContent="La contraseña debe tener al menos 8 caracteres.";
+    return;
+  }
+
+  msg.textContent="Creando cuenta...";
+
+  const {data,error}=await db.auth.signUp({
+    email,
+    password,
+    options:{
+      data:{
+        name:name,
+        phone:phone
+      }
+    }
+  });
+
+  if(error){
+    msg.textContent=error.message;
+    return;
+  }
+
+  if(!data.session){
+    msg.textContent="Cuenta creada. Revisa tu correo para confirmar el registro y después inicia sesión.";
+    return;
+  }
+
+  await loadAccount();
+}
+
+  const msg=document.getElementById("regMsg");
+
+  if(!name||!phone||!email||!password){
+    msg.textContent="Completa todos los campos.";
+    return;
+  }
+
+  if(password.length<8){
+    msg.textContent="La contraseña debe tener al menos 8 caracteres.";
+    return;
+  }
+
+  msg.textContent="Creando cuenta...";
+
+  const {data,error}=await db.auth.signUp({
+    email,
+    password,
+    options:{
+      data:{
+        name:name,
+        phone:phone
+      }
+    }
+  });
+
+  if(error){
+    msg.textContent=error.message;
+    return;
+  }
+
+  if(!data.session){
+    msg.textContent="Cuenta creada. Revisa tu correo para confirmar el registro y después inicia sesión.";
+    return;
+  }
+
+  await loadAccount();
+}
+
 
   if(!name||!phone||!email||!password){
     regMsg.textContent="Completa todos los campos.";
