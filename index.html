@@ -108,6 +108,7 @@ function show(id){
 
 
 
+
 async function register(){
   const name=document.getElementById("regName").value.trim();
   const phone=document.getElementById("regPhone").value.trim();
@@ -152,115 +153,8 @@ async function register(){
   await loadAccount();
 }
 
-  const msg=document.getElementById("regMsg");
-
-  if(!name||!phone||!email||!password){
-    msg.textContent="Completa todos los campos.";
-    return;
-  }
-
-  if(password.length<8){
-    msg.textContent="La contraseña debe tener al menos 8 caracteres.";
-    return;
-  }
-
-  msg.textContent="Creando cuenta...";
-
-  const {data,error}=await db.auth.signUp({
-    email,
-    password,
-    options:{
-      data:{
-        name:name,
-        phone:phone
-      }
-    }
-  });
-
-  if(error){
-    msg.textContent=error.message;
-    return;
-  }
-
-  if(!data.session){
-    msg.textContent="Cuenta creada. Revisa tu correo para confirmar el registro y después inicia sesión.";
-    return;
-  }
-
-  await loadAccount();
-}
-
-  const msg=document.getElementById("regMsg");
-
-  if(!name||!phone||!email||!password){
-    msg.textContent="Completa todos los campos.";
-    return;
-  }
-
-  if(password.length<8){
-    msg.textContent="La contraseña debe tener al menos 8 caracteres.";
-    return;
-  }
-
-  msg.textContent="Creando cuenta...";
-
-  const {data,error}=await db.auth.signUp({
-    email,
-    password,
-    options:{
-      data:{
-        name:name,
-        phone:phone
-      }
-    }
-  });
-
-  if(error){
-    msg.textContent=error.message;
-    return;
-  }
-
-  if(!data.session){
-    msg.textContent="Cuenta creada. Revisa tu correo para confirmar el registro y después inicia sesión.";
-    return;
-  }
-
-  await loadAccount();
-}
-
-
-  if(!name||!phone||!email||!password){
-    regMsg.textContent="Completa todos los campos.";
-    return;
-  }
-
-  regMsg.textContent="Creando cuenta...";
-
-  const {data,error}=await db.auth.signUp({email,password});
-
-  if(error){
-    regMsg.textContent=error.message;
-    return;
-  }
-
-  if(!data.session){
-    regMsg.textContent="Revisa tu correo para confirmar la cuenta. Después inicia sesión.";
-    return;
-  }
-
-  const {error:profileError}=await db.from("customers").insert({
-    name,phone,user_id:data.user.id
-  });
-
-  if(profileError){
-    regMsg.textContent=profileError.message;
-    return;
-  }
-
-  await loadAccount();
-}
-
 async function login(){
+
   loginMsg.textContent="Entrando...";
   const {error}=await db.auth.signInWithPassword({
     email:loginEmail.value.trim(),
