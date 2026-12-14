@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>CHUPE BARBER</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #090909;
+      color: #f5f0e5;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 25px 20px;
+      text-align: center;
+      border-bottom: 1px solid #9b7836;
+    }
+    .logo {
+      color: #d6ad58;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+    .subtitle {
+      color: #aaa;
+      font-size: 11px;
+      letter-spacing: 5px;
+      margin-top: 8px;
+    }
+    main {
+      max-width: 650px;
+      margin: 65px auto;
+      padding: 25px;
+      text-align: center;
+    }
+    .gold { color: #d6ad58; }
+    h1 {
+      font-size: clamp(35px, 8vw, 58px);
+      margin-bottom: 15px;
+    }
+    p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+    .panel {
+      margin-top: 35px;
+      padding: 28px;
+      border: 1px solid #554323;
+      border-radius: 12px;
+      background: #111;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 12px;
+      border: 1px solid #d6ad58;
+      border-radius: 6px;
+      background: #d6ad58;
+      color: #090909;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: #d6ad58;
+    }
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 30px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CHUPE BARBER</div>
+    <div class="subtitle">BARBERÍA · ESTILO · PRECISIÓN</div>
+  </header>
+
+  <main>
+    <div class="gold">BIENVENIDO A CHUPE BARBER</div>
+    <h1>Tu estilo.<br><span class="gold">Tu fidelidad.</span></h1>
+    <p>
+      Tus visitas cuentan. Accede a tu cuenta y consulta
+      tus cortes acumulados.
+    </p>
+
+    <section class="panel">
+      <h2>Club CHUPE BARBER</h2>
+      <p>Forma parte de nuestro programa de fidelidad.</p>
+      <button onclick="alert('Próximamente: registro de clientes')">
+        CREAR MI CUENTA
+      </button>
+      <button class="secondary" onclick="alert('Próximamente: acceso de clientes')">
+        YA TENGO CUENTA
+      </button>
+    </section>
+  </main>
+
+  <footer>© CHUPE BARBER · TODOS LOS DERECHOS RESERVADOS</footer>
+</body>
+</html>
