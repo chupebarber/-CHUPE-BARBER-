@@ -157,15 +157,29 @@ async function login(){
   await loadAccount();
 }
 
+
 async function loadAccount(){
-  const {data}=await db.auth.getUser();
-  if(!data.user)return;
+  const {data,error}=await db.auth.getUser();
+  if(error||!data.user)return;
 
-  const {data:profile,error}=await db.from("customers")
-    .select("*").eq("user_id",data.user.id).maybeSingle();
+  // Primero comprobamos si es administrador
+  const {data:admin}=await db.from("admin_users")
+    .select("user_id")
+    .eq("user_id",data.user.id)
+    .maybeSingle();
 
-  if(error||!profile){
-    await db.auth.signOut();
+  if(admin){
+    show("admin");
+    await loadAdmin();
+    return;
+  }
+
+  const {data:profile,error:profileError}=await db.from("customers")
+    .select("*")
+    .eq("user_id",data.user.id)
+    .maybeSingle();
+
+  if(profileError||!profile){
     show("login");
     loginMsg.textContent="No se encontró tu ficha. Contacta con la barbería.";
     return;
@@ -201,6 +215,62 @@ async function loadAccount(){
 
   show("account");
 }
+
+async function loadAdmin(){
+  const container=document.getElementById("pendingRequests");
+  container.innerHTML="<p class='message'>Cargando solicitudes...</p>";
+
+  const {data:requests,error}=await db
+    .from("visit_requests")
+    .select("id,created_at,customers(name,phone)")
+    .eq("status","pending")
+    .order("created_at",{ascending:true});
+
+  if(error){
+    container.textContent="Error: "+error.message;
+    return;
+  }
+
+  container.innerHTML="";
+
+  if(!requests||requests.length===0){
+    container.textContent="No hay visitas pendientes.";
+    return;
+  }
+
+  requests.forEach(r=>{
+    const item=document.createElement("div");
+    item.className="panel";
+
+    const info=document.createElement("p");
+    info.textContent=(r.customers?.name||"Cliente")+" · "+
+      (r.customers?.phone||"Sin teléfono");
+
+    const button=document.createElement("button");
+    button.textContent="CONFIRMAR CORTE";
+    button.onclick=()=>confirmVisit(r.id);
+
+    item.append(info,button);
+    container.appendChild(item);
+  });
+}
+
+async function confirmVisit(id){
+  if(!confirm("¿Confirmar este corte?"))return;
+
+  const {error}=await db.rpc("confirm_visit",{
+    p_request_id:id
+  });
+
+  if(error){
+    alert("No se pudo confirmar: "+error.message);
+    return;
+  }
+
+  alert("¡Corte confirmado!");
+  await loadAdmin();
+}
+
 
 async function requestVisit(){
   accountMsg.textContent="Enviando solicitud...";
