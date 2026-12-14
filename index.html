@@ -31,7 +31,17 @@ footer{text-align:center;color:#777;padding:30px;font-size:12px}
 <div class="subtitle">BARBERÍA · ESTILO · PRECISIÓN</div>
 </header>
 
-<main>
+<
+<section id="admin" class="hidden">
+  <div class="panel">
+    <h2 class="gold">Panel CHUPE BARBER</h2>
+    <p class="message">Solicitudes de visitas pendientes</p>
+    <div id="pendingRequests"></div>
+    <button class="secondary" onclick="loadAdmin()">ACTUALIZAR</button>
+    <button class="secondary" onclick="logout()">CERRAR SESIÓN</button>
+  </div>
+</section>
+>
 <section id="home">
 <p class="gold" style="text-align:center">BIENVENIDO A CHUPE BARBER</p>
 <h1>Tu estilo.<br><span class="gold">Tu fidelidad.</span></h1>
